@@ -1,192 +1,261 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Academic Webpage" />
-    <meta name="author" content="yixin0313" />
-    <title id="title"></title>
-
-    <!-- Icon -->
-    <link rel="icon" type="image/x-icon" href="static/assets/favicon.ico" />
-
-    <!-- Bootstrap icons-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-
-    <!-- Google fonts-->
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600;1,700&amp;display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;1,400&amp;display=swap"
-        rel="stylesheet" />
-
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link type="text/css" href="static/css/styles.css" rel="stylesheet" />
-    <link type="text/css" href="static/css/main.css" rel="stylesheet" />
-
-    <!-- Bootstrap core JS-->
-    <script type="text/javascript" src="static/js/bootstrap.bundle.min.js"></script>
-
-    <!-- For Compatability -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-
-    <!-- Markdown -->
-    <script type="text/javascript" src="static/js/marked.min.js"></script>
-
-    <!-- Mathematics -->
-    <script>
-        // See https://docs.mathjax.org/en/latest/index.html for more details.
-        MathJax = {
-            tex: {
-                packages: {},              // extensions to use
-                inlineMath: [              // start/end delimiter pairs for in-line math
-                    ['$', '$'],
-                    ['\\(', '\\)']
-                ],
-                displayMath: [             // start/end delimiter pairs for display math
-                    ['$$', '$$'],
-                    ['\\[', '\\]']
-                ],
-                processEscapes: false,      // use \$ to produce a literal dollar sign
-                processEnvironments: true, // process \begin{xxx}...\end{xxx} outside math mode
-                processRefs: true,         // process \ref{...} outside of math mode
-                digits: /^(?:[0-9]+(?:\{,\}[0-9]{3})*(?:\.[0-9]*)?|\.[0-9]+)/,    // pattern for recognizing numbers
-                tags: 'all',              // or 'ams' or 'all'
-                tagSide: 'right',          // side for \tag macros
-                tagIndent: '0.8em',        // amount to indent tags
-                useLabelIds: true,         // use label name rather than tag for ids
-                maxMacros: 10000,          // maximum number of macro substitutions per expression
-                maxBuffer: 5 * 1024,       // maximum size for the internal TeX string (5K)
-                // baseURL:                   // URL for use with links to tags (when there is a <base> tag in effect)
-                // (document.getElementsByTagName('base').length === 0) ? '' : String(document.location).replace(/#.*$/, ''),
-                formatError:               // function called when TeX syntax errors occur
-                    (jax, err) => jax.formatError(err)
-            }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script"
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-    <script type="text/javascript" id="MathJax-script" async
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <!-- Core JS-->
-    <script type="text/javascript" src="static/js/scripts.js"></script>
-    <script type="text/javascript" src="static/js/js-yaml.min.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ming Chen | Academic Homepage</title>
+  <meta name="description" content="Ming Chen's research in reinforcement learning, RSI for data generation, and real-world black-box optimization at Nanjing University.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: #24292e;
+      font: 1rem/1.6 Arial, Helvetica, sans-serif;
+    }
+    main {
+      max-width: 960px;
+      margin: 28px auto 50px;
+      width: calc(100% - 40px);
+    }
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      color: #315f8c;
+      font-weight: normal;
+    }
+    h1 {
+      font-size: 1.75rem;
+      border-bottom: 2px solid #315f8c;
+      padding-bottom: 6px;
+      margin: 0 0 24px;
+    }
+    .profile {
+      display: grid;
+      grid-template-columns: 180px 1fr 160px;
+      gap: 28px;
+      align-items: center;
+    }
+    .portrait {
+      width: 100%;
+      height: auto;
+      border: 1px solid #c2c9d1;
+    }
+    .name {
+      font: 1.8rem Georgia, serif;
+      margin: 0 0 12px;
+    }
+    .profile p { margin: 8px 0; }
+    .logos {
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+    }
+    .logos img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    a {
+      color: #235a9f;
+      text-decoration: none;
+    }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+      border-block: 1px solid #bac8d6;
+      padding: 9px 0;
+      margin: 22px 0;
+    }
+    section { scroll-margin-top: 15px; }
+    h2 {
+      font-size: 1.4rem;
+      border-bottom: 1px solid #b9c8d8;
+      margin: 22px 0 10px;
+    }
+    p, ul { margin: 8px 0; }
+    ul { padding-left: 22px; }
+    .note {
+      font-size: 0.875rem;
+      color: #506377;
+      margin: -4px 0 10px;
+    }
+    .paper {
+      border-left: 3px solid #b9c8d8;
+      padding-left: 15px;
+    }
+    .paper + .paper { margin-top: 16px; }
+    .paper p { margin: 3px 0; }
+    .paper a { margin-right: 12px; }
+    .exp-item { margin: 10px 0; }
+    .exp-item p { margin: 2px 0; }
+    .exp-item ul { margin: 4px 0 0; }
+    .year {
+      font-variant-numeric: tabular-nums;
+      color: #506377;
+      margin-right: 10px;
+    }
+    .edu-list p { margin: 6px 0; }
+    footer {
+      margin-top: 30px;
+      border-top: 1px solid #ddd;
+      padding-top: 12px;
+      color: #666;
+      font-size: 0.875rem;
+    }
+    @media (max-width: 680px) {
+      .profile {
+        grid-template-columns: 100px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .logos { display: none; }
+      main { width: calc(100% - 32px); }
+      .profile a { overflow-wrap: anywhere; }
+      h1 { font-size: 1.45rem; }
+      .name { font-size: 1.5rem; }
+      nav { gap: 5px 17px; }
+    }
+  </style>
 </head>
-
-<body id="page-top">
-    <!-- Navigation-->
-    <nav class="header navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
-        <div class="container px-5">
-            <a id="page-top-title" class="navbar-brand fw-bold" href="#page-top"></a>
-            <!-- <a href="#page-top"><img src="static/assets/img/CUMT_LOGO.svg" style="width: 11rem;"></a> -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
-                aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                MENU
-                <i class="bi-list"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#home">HOME</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#awards">AWARDS</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#experience">EXPERIENCE</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#publications">PUBLICATIONS</a>
-                    </li>
-                </ul>
-            </div>
+<body>
+  <main>
+    <header>
+      <h1>Ming Chen @ LAMDA, NJU-AI</h1>
+      <div class="profile">
+        <img class="portrait" src="portrait.jpg" alt="Ming Chen">
+        <div>
+          <div class="name"><span lang="zh-CN">陈铭</span> Ming Chen</div>
+          <p>Master&#8217;s student</p>
+          <p>
+            <a href="https://ai.nju.edu.cn/">School of Artificial Intelligence</a><br>
+            <a href="https://www.nju.edu.cn/">Nanjing University</a>, Nanjing, China
+          </p>
+          <p>
+            Supervisor: Prof. <a href="https://www.lamda.nju.edu.cn/qianc/">Chao Qian</a><br>
+            Member of the <a href="https://www.lamda.nju.edu.cn/">LAMDA Group</a>
+          </p>
+          <p>
+            Email: <a href="mailto:221300059@smail.nju.edu.cn">221300059@smail.nju.edu.cn</a><br>
+            GitHub: <a href="https://github.com/Johnny1145">github.com/Johnny1145</a>
+          </p>
         </div>
+        <div class="logos">
+          <a href="https://www.lamda.nju.edu.cn/"><img src="lamda.jpg" width="150" alt="LAMDA Group"></a>
+          <a href="https://www.nju.edu.cn/"><img src="nju.jpg" width="78" alt="Nanjing University"></a>
+        </div>
+      </div>
+    </header>
+
+    <nav aria-label="Page sections">
+      <a href="#biography">Biography</a>
+      <a href="#research">Research Interests</a>
+      <a href="#publications">Publications</a>
+      <a href="#preprints">Preprints</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#awards">Honors &amp; Awards</a>
     </nav>
 
-    <!-- Top Section -->
-    <section class="top-section" style="background-image: url('static/assets/img/background.jpeg');">
-        <div class="top-section-content">
-            <div class="container px-5">
-                <h2 id="top-section-bg-text" class="text-white display-3 lh-1 font-alt"></h2>
-            </div>
-        </div>
+    <section id="biography">
+      <h2>Biography</h2>
+      <p>
+        I am a master&#8217;s student in the School of Artificial Intelligence at Nanjing University, where I completed my undergraduate studies in June 2026. My research with Prof. <a href="https://www.lamda.nju.edu.cn/qianc/">Chao Qian</a> is part of the LAMDA Group, led by Prof. <a href="https://cs.nju.edu.cn/zhouzh/">Zhi-Hua Zhou</a>. My research interests include reinforcement learning, RSI for data generation, and black-box optimization in real-world settings such as chip physical design (EDA) and system tuning.
+      </p>
     </section>
-    <!-- Top Section -->
 
-    <!-- Photo -->
-    <div class="container px-5">
-        <div id="avatar">
-            <img class="shadow" src="static/assets/img/photo.png">
-        </div>
-    </div>
-    <!-- Photo -->
-
-    <!-- Home -->
-    <section class="bg-gradient-primary-to-secondary-light mt5 md5" id="home">
-        <div class="container px-5">
-            <header>
-                <h2 id="home-subtitle"> </h2>
-                <!-- <span class="bi bi-list"></span> -->
-            </header>
-            <div class="main-body" id="home-md"></div>
-        </div>
+    <section id="research">
+      <h2>Research Interests</h2>
+      <ul>
+        <li>Reinforcement learning</li>
+        <li>RSI for data generation</li>
+        <li>Real-world black-box optimization</li>
+      </ul>
     </section>
-    <!-- Home -->
 
-    <!-- Awards -->
-    <section class="bg-gradient-primary-to-secondary-light mt5 md5" id="awards">
-        <div class="container px-5">
-            <header>
-                <h2 id="awards-subtitle"><i class="bi bi-award-fill"></i>AWARDS </h2>
-            </header>
-            <div class="main-body" id="awards-md"></div>
-
-        </div>
+    <section id="publications">
+      <h2>Publications</h2>
+      <p class="note">* Equal contribution.</p>
+      <article class="paper">
+        <p><strong>A Closer Look at Agentic BBO: Benchmarking LLM Agents for Black-Box Optimization</strong></p>
+        <p><strong>Ming Chen</strong>, Rong-Xi Tan, Ke Xue, Yu-Jie Zhou, Taiye Lu, Zhi-Xuan Gao, Peng Xie, Zijun Shen, Chen Lu, Haopu Shang, Chao Qian</p>
+        <p><i>15th International Conference on Learning Representations</i> (ICLR), 2027.</p>
+        <a href="https://arxiv.org/abs/2610.12183">[arXiv]</a>
+        <a href="https://github.com/lamda-bbo/agentic-bbo">[Code]</a>
+      </article>
+      <article class="paper">
+        <p><strong>Principled Data Generation for MetaBBO via Active Task Selection</strong></p>
+        <p>Rong-Xi Tan, Jia-Ting Li, <strong>Ming Chen</strong>, Ke Xue, Chao Qian</p>
+        <p><i>15th International Conference on Learning Representations</i> (ICLR), 2027.</p>
+        <a href="https://arxiv.org/abs/2611.36019">[arXiv]</a>
+      </article>
+      <article class="paper">
+        <p><strong>Beyond Token-level Supervision: Unlocking the Potential of Decoding-based Regression via Reinforcement Learning</strong></p>
+        <p><strong>Ming Chen*</strong>, Sheng Tang*, Rong-Xi Tan*, Ziniu Li, Jiacheng Chen, Ke Xue, Chao Qian</p>
+        <p><i>43rd International Conference on Machine Learning</i> (ICML), Seoul, South Korea, 2026 (PMLR 306:16875&#8211;16909).</p>
+        <a href="https://proceedings.mlr.press/v306/chen26ec.html">[Paper]</a>
+        <a href="https://arxiv.org/abs/2512.06533">[arXiv]</a>
+        <a href="https://github.com/Johnny1145/GenRe2">[Code]</a>
+      </article>
+      <article class="paper">
+        <p><strong>Towards Universal Offline Black-Box Optimization via Learning Language Model Embeddings</strong></p>
+        <p>Rong-Xi Tan*, <strong>Ming Chen*</strong>, Ke Xue, Yao Wang, Yaoyuan Wang, Sheng Fu, Chao Qian</p>
+        <p><i>42nd International Conference on Machine Learning</i> (ICML), Vancouver, Canada, 2025.</p>
+        <a href="https://proceedings.mlr.press/v267/tan25b.html">[Paper]</a>
+        <a href="https://arxiv.org/abs/2506.07109">[arXiv]</a>
+        <a href="https://github.com/trxcc/universal-offline-bbo">[Code]</a>
+      </article>
     </section>
-    <!-- Awards -->
 
-    <!-- Experience -->
-    <section class="bg-gradient-primary-to-secondary-dark mt5 md5" id="experience">
-        <div class="container px-5">
-            <header>
-                <h2 id="experience-subtitle"><i class="bi bi-briefcase-fill"></i> EXPERIENCE </h2>
-            </header>
-            <div class="main-body" id="experience-md"></div>
-        </div>
+    <section id="preprints">
+      <h2>Preprints</h2>
+      <article class="paper">
+        <p><strong>LLM Agents Can Beat Commercial EDA Tool from Scratch</strong></p>
+        <p><strong>Ming Chen*</strong>, Chengrui Gao*, Rong-Xi Tan*, Peng Xie*, Ruo-Tong Chen, Xi Lin, Haoyuan Xu, Haopu Shang, Siyuan Xu, Mingxuan Yuan, Ke Xue, Chao Qian</p>
+        <p><i>arXiv:2612.35488</i>, December 2026.</p>
+        <a href="https://arxiv.org/abs/2612.35488">[arXiv]</a>
+        <a href="https://github.com/lamda-bbo/Agentic-EDA">[Code]</a>
+      </article>
+      <article class="paper">
+        <p><strong>Agentic High-Dimensional Bayesian Optimization with Hypothesis- and Evidence-Guided Search</strong></p>
+        <p>Zhi-Xuan Gao, Ke Xue, Rong-Xi Tan, <strong>Ming Chen</strong>, Chao Qian</p>
+        <p><i>arXiv:2609.34281</i>, September 2026.</p>
+        <a href="https://arxiv.org/abs/2609.34281">[arXiv]</a>
+      </article>
     </section>
-    <!-- Experience -->
 
-    <!-- Publications -->
-    <section class="bg-gradient-primary-to-secondary-gray mt5 md5" id="publications">
-        <div class="container px-5">
-            <header>
-                <h2 id="publications-subtitle"><i class="bi bi-file-text-fill"></i>&nbsp;PUBLICATIONS</h2>
-            </header>
-            <div class="main-body" id="publications-md"></div>
-
-        </div>
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="exp-item">
+        <p><span class="year">Jun 2026 &#8211; present</span> <strong>Research Intern</strong>, Huawei 2012 Laboratories</p>
+        <ul>
+          <li>Explored asynchronous RL (e.g., DPPO) on <code>slime</code> and <code>verl</code> for multi-turn Terminal-Bench agents, analyzing stability and performance under decoupled rollout and training.</li>
+          <li>Reproduced and analyzed the limitations of credit assignment methods including JustRL-II, PPO, GenAC, and LLM-as-a-Judge.</li>
+        </ul>
+      </div>
     </section>
-    <!-- Publications  -->
 
-    <!-- Footer-->
-    <footer class="bg-bottom text-center py-5">
-        <div class="container px-5">
-            <div class="text-white-50 small">
-                <div id="copyright-text" class="mb-2"></div>
-                <a id="github-link" href="https://github.com/senli1073">Github</a>
-                <span class="mx-1">&middot;</span>
-                <a id="license-link"
-                    href="https://github.com/senli1073/senli1073.github.io/blob/main/LICENSE">License</a>
-            </div>
-        </div>
-    </footer>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="edu-list">
+        <p><span class="year">Sep 2026 &#8211; present</span> Master&#8217;s studies, School of Artificial Intelligence, Nanjing University (Supervisor: Prof. Chao Qian)</p>
+        <p><span class="year">Sep 2022 &#8211; Jun 2026</span> Undergraduate studies in Artificial Intelligence, Nanjing University (GPA: 4.71/5.00, 94.2/100; Rank: 3/94)</p>
+        <p><span class="year">Sep 2019 &#8211; Jun 2022</span> Shantou JinShan Middle School, Guangdong</p>
+      </div>
+    </section>
 
+    <section id="awards">
+      <h2>Honors &amp; Awards</h2>
+      <ul>
+        <li><span class="year">2026</span> Huawei Spark Award <span lang="zh-CN">（华为“难题揭榜”火花奖，</span>LLM Decoding Output Length Prediction, 2nd Student Contributor<span lang="zh-CN">）</span></li>
+        <li><span class="year">2025</span> National Natural Science Foundation of China for Undergraduates <span lang="zh-CN">（国家自然科学基金本科生项目）</span></li>
+        <li><span class="year">2024</span> Boshi Scholarship, Nanjing University</li>
+        <li><span class="year">2023</span> National Scholarship</li>
+      </ul>
+    </section>
+
+    <footer>Ming Chen &middot; Academic Homepage &middot; Updated Dec 2026</footer>
+  </main>
 </body>
-
 </html>
